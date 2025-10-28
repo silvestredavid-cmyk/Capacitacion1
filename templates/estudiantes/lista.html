@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Lista de Estudiantes</h2>
+    <a class="btn btn-success" href="{{ url_for('estudiantes.nuevo_estudiante') }}">Nuevo Estudiante</a>
+</div>
+<table class="table table-striped">
+    <thead><tr><th>ID</th><th>Nombre</th><th>Apellidos</th><th>Fecha Nac.</th><th>Acciones</th></tr></thead>
+    <tbody>
+    {% for e in estudiantes %}
+        <tr>
+            <td>{{ e['id'] }}</td>
+            <td>{{ e['nombre'] }}</td>
+            <td>{{ e['apellidos'] }}</td>
+            <td>{{ e['fecha_nacimiento'] }}</td>
+            <td>
+                <a class="btn btn-sm btn-primary" href="{{ url_for('estudiantes.editar_estudiante', id=e['id']) }}">Editar</a>
+                <a class="btn btn-sm btn-danger" href="{{ url_for('estudiantes.eliminar_estudiante_ruta', id=e['id']) }}">Eliminar</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

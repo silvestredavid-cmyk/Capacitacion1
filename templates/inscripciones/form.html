@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Nueva Inscripción</h2>
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Fecha</label>
+        <input class="form-control" type="date" name="fecha" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Estudiante</label>
+        <select class="form-select" name="estudiante_id" required>
+            <option value="">-- Seleccione --</option>
+            {% for e in estudiantes %}
+                <option value="{{ e['id'] }}">{{ e['nombre'] }} {{ e['apellidos'] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Curso</label>
+        <select class="form-select" name="curso_id" required>
+            <option value="">-- Seleccione --</option>
+            {% for c in cursos %}
+                <option value="{{ c['id'] }}">{{ c['descripcion'] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button class="btn btn-primary" type="submit">Inscribir</button>
+    <a class="btn btn-secondary" href="{{ url_for('inscripciones.lista_inscripciones') }}">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% if curso %}Editar Curso{% else %}Nuevo Curso{% endif %}</h2>
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <input class="form-control" name="descripcion" value="{{ curso['descripcion'] if curso else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Horas</label>
+        <input class="form-control" type="number" name="horas" value="{{ curso['horas'] if curso else '' }}" required>
+    </div>
+    <button class="btn btn-primary" type="submit">Guardar</button>
+    <a class="btn btn-secondary" href="{{ url_for('cursos.lista_cursos') }}">Cancelar</a>
+</form>
+{% endblock %}
